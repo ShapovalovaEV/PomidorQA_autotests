@@ -1,0 +1,16 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="80.564691">
+<testsuite name="tests/e2e/profile_flow.spec.ts" timestamp="2026-11-27T09:03:35.385Z" hostname="e2e" tests="6" failures="0" skipped="0" time="79.935" errors="0">
+<testcase name="6 независимых тестов › Смена имени" classname="tests/e2e/profile_flow.spec.ts" time="11.866">
+</testcase>
+<testcase name="6 независимых тестов › Добавление навыка" classname="tests/e2e/profile_flow.spec.ts" time="13.708">
+</testcase>
+<testcase name="6 независимых тестов › Сохранение пустого поля" classname="tests/e2e/profile_flow.spec.ts" time="12.446">
+</testcase>
+<testcase name="6 независимых тестов › Удаление навыка" classname="tests/e2e/profile_flow.spec.ts" time="15.693">
+</testcase>
+<testcase name="6 независимых тестов › Добавление телеграм-аккаунта, часового пояса и тд" classname="tests/e2e/profile_flow.spec.ts" time="12.723">
+</testcase>
+<testcase name="6 независимых тестов › Добавление и удаление слота" classname="tests/e2e/profile_flow.spec.ts" time="13.499">
+</testcase>
+</testsuite>
+</testsuites>
