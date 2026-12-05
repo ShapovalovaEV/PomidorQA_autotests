@@ -16,6 +16,7 @@ export class BookingPage {
   readonly confirmationButton: Locator;
   readonly bookingSuccess: Locator;
   readonly bookingError: Locator;
+  readonly bookingGuestError: Locator;
   readonly bookingCard: Locator;
   readonly profileSkillList: Locator;
   readonly cancelBookingCard: Locator;
@@ -34,6 +35,7 @@ export class BookingPage {
   this.confirmationButton = page.getByRole('button', { name: 'Подтвердить'} );
   this.bookingSuccess = page.getByRole('dialog').filter({ hasText: 'Забронировано' });
   this.bookingError = page.getByRole('dialog').filter({ hasText: /выбери другой|уже забронировано/ });
+  this.bookingGuestError = page.getByRole('dialog').filter({ hasText: /Нужно войти в аккаунт/ });
   this.bookingCard = page.getByTestId('upcoming-meetings');
   this.profileSkillList = page.getByTestId("can-help-skills");
   this.slotCard = page.locator('[data-slot-status="free"]');
@@ -62,9 +64,7 @@ async bookingSlot (timeout = 20_000) {
 
    while (Date.now() <= deadLine) {
     try { 
-    //await this.slotDay.first().waitFor({ state: "visible", timeout: 8_000 });
     await this.slotDay.first().click(); 
-    //await this.slotTime.first().waitFor({ state: "visible", timeout: 8_000 });
     await this.slotTime.first().click();
     await this.confirmationModal.waitFor({ state: "visible", timeout: 3_000 });
     return;
