@@ -15,7 +15,7 @@ const page = await context.newPage();
 const user =  makeUser ("User", Date.now());
 await registerUserViaApi(context.request, user);
 profile = new ProfilePage(page);
-await page.goto("/pomidorqa/profile");
+await profile.goto();
 });
 
 test.afterEach(async () => {

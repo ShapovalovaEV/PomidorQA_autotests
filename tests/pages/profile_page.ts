@@ -1,10 +1,8 @@
 import { type Page, type Locator } from "@playwright/test"; 
 
-// E2E-уровень пирамиды: реальный браузер на живом стенде aiqa.su/pomidorqa.
-//POMIDORQA_BASE_URL=http://localhost:3000 npx playwright test --project=e2e tests/e2e/booking-flow.spec.ts
 
 
-export class ProfilePage { //класс - страница профиля, поэтому в названиях методов нет слова профиль
+export class ProfilePage { 
 
   readonly page: Page;
   readonly profileNameInput: Locator;
@@ -80,6 +78,10 @@ async addSkill( skill: string) {
   await this.skillInput.fill(skill); 
   await this.skillType.selectOption("can_help");
   await this.skillAdd.click();
+}
+
+async goto() {
+  await this.page.goto('/pomidorqa/profile');
 }
 
 }

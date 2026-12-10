@@ -1,4 +1,4 @@
-import { type APIRequestContext, expect, type Page, BrowserContext } from "@playwright/test"; 
+import { type APIRequestContext, expect, type Page, BrowserContext, Cookie } from "@playwright/test"; 
 
 
 const testUserUrl = "/api/pomidorqa/test/accounts";
@@ -45,8 +45,14 @@ export async function registerUserViaApi(request: APIRequestContext, user: TestU
   return response.json();
 }
 
-export async function deleteUserViaApi(request: APIRequestContext): Promise<void> {
-  const response = await request.delete(testUserUrl);
+export async function deleteUserViaApi(request: APIRequestContext, cookies?: Cookie[]): Promise<void> {
+  const headers:{ Cookie?: string } = {};
+  if (cookies) {
+    headers.Cookie = cookies
+      .map(cookie => `${cookie.name}=${cookie.value}`)
+      .join('; ');
+  }
+  const response = await request.delete(testUserUrl, { headers });
   if (response.status() !== 200) {
     throw new Error(
       `Удаление аккаунта не удалось: ${response.status()} ${await response.text()}`
