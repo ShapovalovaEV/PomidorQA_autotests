@@ -8,8 +8,8 @@ code coverage здесь измерить нечем: к исходникам п
 
 | Статус | Требований | Доля |
 |---|---|---|
-| `automated` | 28 | 56% |
-| `in progress` | 18 | 36% |
+| `automated` | 29 | 58% |
+| `in progress` | 17 | 34% |
 | `known defect` | 0 | 0% |
 | `partial` | 2 | 4% |
 | `out of scope` | 2 | 4% |
@@ -47,9 +47,9 @@ code coverage здесь измерить нечем: к исходникам п
 |---|---|---|---|
 | R4.1 | Имя, email и пароль обязательны | `automated` | `registration-flow` |
 | R4.2 | Пароль не короче 8 символов | `automated` | `unit/slots` |
-| R4.3 | После регистрации создан профиль: имя из формы, пояс `Europe/Moscow` | ``automated` | `registration_flow` |
+| R4.3 | После регистрации создан профиль: имя из формы, пояс `Europe/Moscow` | `automated` | `registration_flow` |
 | R4.4 | Второй аккаунт на тот же email не создаётся | `automated` | `api/booking-api` |
-| R4.5 | Ошибка входа одинаковая, без уточнения причины | `in progress` |  |
+| R4.5 | Ошибка входа одинаковая, без уточнения причины | `automated` | `login_error` |
 | R4.6 | Успешный вход держит сессию, выход её закрывает | `automated` | `registration_flow` |
 
 ### 5. Профиль
