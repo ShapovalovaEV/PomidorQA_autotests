@@ -18,6 +18,7 @@ export class ProfilePage {
   readonly slotTimeInput: Locator;
   readonly slotAdd: Locator;
   readonly slotCard: Locator;
+  readonly slotCardDelete: Locator;
 
   constructor(page: Page) {
 
@@ -35,6 +36,7 @@ export class ProfilePage {
   this.slotTimeInput = page.locator('#pomidorqa-slots-time'); 
   this.slotAdd = page.getByRole('button', { name: 'Добавить слот'} );
   this.slotCard = page.locator('[data-slot-status="free"]');
+  this.slotCardDelete = page.locator('[data-slot-status="free"]').filter({ hasText: "12:00" }).getByRole("button", { name: "Удалить" });
   }
   
 async nameChange (newName: string) {
@@ -73,6 +75,11 @@ async addSlot() {
   await added;
 }
 
+async deleteSlot() {
+  await this.slotCardDelete.click();
+};
+
+
 async addSkill( skill: string) {
   await this.page.goto("/pomidorqa/profile"); 
   await this.skillInput.fill(skill); 
@@ -80,8 +87,25 @@ async addSkill( skill: string) {
   await this.skillAdd.click();
 }
 
+
+async addLearnSkill( skill: string) {
+  await this.page.goto("/pomidorqa/profile"); 
+  await this.skillInput.fill(skill); 
+  await this.skillType.selectOption("want_to_learn");
+  await this.skillAdd.click();
+}
+
+
 async goto() {
   await this.page.goto('/pomidorqa/profile');
+}
+
+async goto_main() {
+  await this.page.goto('/pomidorqa');
+}
+
+async goto_slots() {
+  await this.page.goto('/pomidorqa/profile/slots');
 }
 
 }

@@ -63,11 +63,8 @@ await expect(profile.aboutUserInput).toHaveValue(bio);
 test("Добавление и удаление слота", async () => {
 await profile.addSlot();
 await expect(profile.slotCard).toBeVisible(); 
-await profile.page.locator('[data-slot-status="free"]')
-      .filter({ hasText: "12:00" })
-      .getByRole("button", { name: "Удалить" })
-      .click();
-    await expect(profile.slotCard).toHaveCount(0);
+await profile.slotCardDelete.click();
+await expect(profile.slotCard).toHaveCount(0);
 });
 
 })

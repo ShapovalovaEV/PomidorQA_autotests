@@ -10,6 +10,7 @@ export class LoginPage {
   readonly loginButton: Locator;
   readonly logoutButton: Locator;
   readonly loginError: Locator;
+  readonly loginButtonHeader: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -18,6 +19,7 @@ export class LoginPage {
     this.loginButton = page.getByRole('button', { name: 'Войти' });
     this.logoutButton = page.getByTestId('PomidorqaHeader-logout-button');
     this.loginError = page.getByRole('alert').filter({ hasText: 'Неверный email или пароль'});
+    this.loginButtonHeader = page.getByTestId('PomidorqaHeader-login-link');
   }
 
   async goto() {

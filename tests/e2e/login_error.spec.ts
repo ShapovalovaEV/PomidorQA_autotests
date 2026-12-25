@@ -18,6 +18,8 @@ test("Ошибка входа одинаковая, без уточнения п
   await registerUserViaApi(context.request, user);
   const login = new LoginPage(page);
   await login.goto();
+  await login.logoutButton.click();
+  await login.goto();
 
   await test.step ("Ввод невалидного пароля", async () => {
     await login.emailInput.fill(user.email);
@@ -32,6 +34,20 @@ test("Ошибка входа одинаковая, без уточнения п
     await login.passwordInput.fill(user.password);
     await login.loginButton.click();
     await expect(login.loginError).toBeVisible();
+  });
+
+  await test.step("Email - обязательное поле", async () => {
+    await page.reload();
+    await login.emailInput.fill(user.email);
+    await login.loginButton.click();
+    await expect(login.loginButtonHeader).toBeVisible();
+  });
+
+  await test.step("Пароль - обязательное поле", async () => {
+    await page.reload();
+    await login.passwordInput.fill(user.password);
+    await login.loginButton.click();
+    await expect(login.loginButtonHeader).toBeVisible();
   });
       
   await test.step("Успешный вход", async () => {
